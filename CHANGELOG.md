@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.2
+
+- In a CSV table every heading stands exactly above its column
+- At the bottom of our own pages stands whose work this is
+
 ## 2.0.1
 
 - In Arabic the two lines of a file in the list of the largest files begin on the same side

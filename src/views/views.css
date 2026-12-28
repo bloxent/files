@@ -345,7 +345,6 @@ button.filesx-tag-name {
 .filesx-sheet-head,
 .filesx-sheet-row {
     display: grid;
-    min-width: max-content;
     height: 34px;
 }
 .filesx-sheet-head {

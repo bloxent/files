@@ -79,7 +79,8 @@ export default function Sheet({ text, name, readOnly, onChange, ref }: { text: s
                 onKeyDown={(event) => go(event, row, column)}
             />
         ));
-    const grid = { gridTemplateColumns: `72px repeat(${columns}, minmax(140px, 1fr))` };
+    // The width is said, not left to what stands in the cells: bold words made the head wider than the rows below it.
+    const grid = { gridTemplateColumns: `72px repeat(${columns}, minmax(0, 1fr))`, minWidth: 72 + columns * 140 };
     return (
         <div className='filesx-csv'>
             <div ref={box} className='filesx-sheet filesx-sheet-edit' dir='ltr' role='group' aria-label={name} onScroll={({ currentTarget }) => setView({ top: currentTarget.scrollTop, height: currentTarget.clientHeight })}>
@@ -87,7 +88,7 @@ export default function Sheet({ text, name, readOnly, onChange, ref }: { text: s
                     <span className='filesx-sheet-number'>1</span>
                     {head && cells(0)}
                 </div>
-                <div className='filesx-sheet-body' style={{ height: total * HEIGHT }}>
+                <div className='filesx-sheet-body' style={{ height: total * HEIGHT, minWidth: grid.minWidth }}>
                     {Array.from({ length: Math.max(0, last - first) }, (_, i) => first + i + 1).map((row) => (
                         <div key={row} className='filesx-sheet-row' style={{ ...grid, transform: `translateY(${(row - 1) * HEIGHT}px)` }}>
                             <span className='filesx-sheet-number'>
