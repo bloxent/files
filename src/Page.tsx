@@ -1,6 +1,5 @@
 import { useEffect, useRef } from 'react';
 import { Alert, Button, Card, PageHeading, ServerContentBlock, Spinner, useCurrentServerRequired, usePanelLocation } from '@pterodactyl/sdk';
-import Credit from './Credit';
 import { toTool, useAbout, why, type Tab } from './api';
 import { Go } from './Go';
 import { clean } from './paths';
@@ -80,7 +79,6 @@ export default function Page() {
                     </div>
                 </div>
             )}
-            <Credit />
         </ServerContentBlock>
     );
 }

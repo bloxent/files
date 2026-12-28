@@ -41,6 +41,10 @@
         height: calc(100dvh - 12rem);
         min-height: 320px;
     }
+    /* Room for the line with our name below, where the look of the panel has none: no scroll bar because of it. */
+    :root:has([data-byteprint-named]) .filesx-branches {
+        height: calc(100dvh - 16rem);
+    }
 }
 .filesx-branches > header {
     display: flex;

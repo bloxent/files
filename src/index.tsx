@@ -2,6 +2,7 @@ import './styles.css';
 import { definePterodactylExtension, useCurrentServerRequired } from '@pterodactyl/sdk';
 import { lazy, Suspense, type ComponentType, type ReactNode } from 'react';
 import { useOpen } from './plans';
+import { named } from './named';
 
 type Here = typeof import('./here');
 const here = () => import('./here');
@@ -25,8 +26,8 @@ const whenOpen = <P extends object>(Part: ComponentType<P>) =>
 
 export default definePterodactylExtension({
     setup({ screens, slots, views }) {
-        screens.register('main', () => import('./Page'), { visible: ({ server }) => useOpen('files', server) });
-        screens.register('view', () => import('./views/Page'), { visible: ({ server }) => useOpen('files', server) });
+        screens.register('main', named(() => import('./Page')), { visible: ({ server }) => useOpen('files', server) });
+        screens.register('view', named(() => import('./views/Page')), { visible: ({ server }) => useOpen('files', server) });
         views.override('page.server.files', later('ListPage'));
         views.override('page.server.files.editor', later('EditorPage'));
         slots.register('server.files.toolbar', whenOpen(later('Toolbar', <div className='filesx-toolbar filesx-waiting' aria-busy />)));
